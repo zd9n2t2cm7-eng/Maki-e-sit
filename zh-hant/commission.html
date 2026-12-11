@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f3">
+  <title>柏舟（hakushew）— 委託｜アトリエ二畳城</title>
+  <meta name="description" content="委託蒔繪。柏舟會親自回覆。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="ja" href="../ja/commission.html">
+  <link rel="alternate" hreflang="en" href="../en/commission.html">
+  <link rel="alternate" hreflang="zh-Hant" href="../zh-hant/commission.html">
+  <link rel="alternate" hreflang="x-default" href="../ja/commission.html">
+  <!-- DRAFT translation. See ../TRANSLATIONS.md. Japanese text is the source. -->
+</head>
+<body>
+  <a class="skip" href="#main">跳至內文</a>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <span class="logo-name" translate="no">柏舟</span>
+      <span class="logo-sub" translate="no">hakushew</span>
+    </a>
+    <p class="studio" translate="no">アトリエ二畳城</p>
+    <div class="header-tools">
+      <nav class="nav" aria-label="頁面">
+        <a href="index.html">作品</a>
+        <a href="about.html">關於</a>
+        <a href="commission.html" aria-current="page">委託</a>
+      </nav>
+      <nav class="langs" aria-label="語言">
+        <a href="../ja/commission.html" hreflang="ja" lang="ja">日本語</a>
+        <a href="../en/commission.html" hreflang="en" lang="en">English</a>
+        <span aria-current="true" lang="zh-Hant">繁體中文</span>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">委託</h1>
+    <p class="lead">柏舟會親自回覆。</p>
+    <noscript><p class="notice">需要 JavaScript 才能送出。</p></noscript>
+    <form data-commission method="POST" accept-charset="UTF-8">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="柏舟網站的委託洽詢">
+      <input type="hidden" name="_next" value="">
+      <input type="hidden" name="_replyto" value="">
+      <label>
+        <span>姓名</span>
+        <input name="name" type="text" autocomplete="name" maxlength="200" required>
+      </label>
+      <label>
+        <span>電子郵件</span>
+        <input name="email" type="email" autocomplete="email" maxlength="200" inputmode="email" required>
+      </label>
+      <label>
+        <span>想委託的內容</span>
+        <textarea name="request" required maxlength="4000"></textarea>
+      </label>
+      <label>
+        <span>預算與時間（選填）</span>
+        <input name="budget_and_timeline" type="text" autocomplete="off" maxlength="200">
+      </label>
+      <label>
+        <span>參考連結（選填）</span>
+        <input name="reference_link" type="url" autocomplete="url" placeholder="https://" maxlength="500" inputmode="url">
+      </label>
+      <button type="submit">送出</button>
+    </form>
+  </main>
+  <script src="../js/site.js"></script>
+  <footer class="site-footer">
+    <p translate="no">柏舟 · アトリエ二畳城</p>
+  </footer>
+</body>
+</html>
