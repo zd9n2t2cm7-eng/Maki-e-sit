@@ -2,7 +2,7 @@
 
 蒔繪職人柏舟（hakushew）的作品網站。工作室名稱是アトリエ二畳城。
 
-純靜態網頁，沒有建置步驟。日文是正式文字。英文與繁體中文是草稿，請看 [TRANSLATIONS.md](TRANSLATIONS.md)。
+純靜態網頁，沒有建置步驟。日文、英文、繁體中文的對照在 [TRANSLATIONS.md](TRANSLATIONS.md)。英文與繁體中文已由柏舟於 2026-12-11 確認。
 
 ## 新增一件作品
 
@@ -29,7 +29,7 @@
 
 - 頁面上的固定文字：`ja/`、`en/`、`zh-hant/`
 - 作品文字：`data/works.json`
-- 草稿對照：`TRANSLATIONS.md`
+- 翻譯對照：`TRANSLATIONS.md`
 
 ## 委託表單
 
