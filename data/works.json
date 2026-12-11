@@ -1,0 +1,50 @@
+[
+  {
+    "id": "placeholder-1",
+    "images": [],
+    "title": {
+      "ja": "作品 1（未記入）",
+      "en": "Work 1 (not yet written)",
+      "zh-Hant": "作品 1（尚未填寫）"
+    },
+    "size": {
+      "ja": "（未記入）",
+      "en": "(not yet written)",
+      "zh-Hant": "（尚未填寫）"
+    },
+    "technique": {
+      "ja": "（未記入）",
+      "en": "(not yet written)",
+      "zh-Hant": "（尚未填寫）"
+    },
+    "description": {
+      "ja": "説明（未記入）",
+      "en": "Description (not yet written)",
+      "zh-Hant": "說明（尚未填寫）"
+    }
+  },
+  {
+    "id": "placeholder-2",
+    "images": [],
+    "title": {
+      "ja": "作品 2（未記入）",
+      "en": "Work 2 (not yet written)",
+      "zh-Hant": "作品 2（尚未填寫）"
+    },
+    "size": {
+      "ja": "（未記入）",
+      "en": "(not yet written)",
+      "zh-Hant": "（尚未填寫）"
+    },
+    "technique": {
+      "ja": "（未記入）",
+      "en": "(not yet written)",
+      "zh-Hant": "（尚未填寫）"
+    },
+    "description": {
+      "ja": "説明（未記入）",
+      "en": "Description (not yet written)",
+      "zh-Hant": "說明（尚未填寫）"
+    }
+  }
+]
