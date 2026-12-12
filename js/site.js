@@ -89,13 +89,18 @@ var FORM_ENDPOINT = "https://formsubmit.co/hakushew@gmail.com";
     title.className = "work-title";
     title.textContent = pick(work.title);
     article.appendChild(title);
-    article.appendChild(metaLine(sizeLabel, pick(work.size)));
-    article.appendChild(metaLine(techniqueLabel, pick(work.technique)));
+    var size = pick(work.size);
+    if (size) article.appendChild(metaLine(sizeLabel, size));
+    var technique = pick(work.technique);
+    if (technique) article.appendChild(metaLine(techniqueLabel, technique));
 
-    var desc = document.createElement("p");
-    desc.className = "work-desc";
-    desc.textContent = pick(work.description);
-    article.appendChild(desc);
+    var description = pick(work.description);
+    if (description) {
+      var desc = document.createElement("p");
+      desc.className = "work-desc";
+      desc.textContent = description;
+      article.appendChild(desc);
+    }
     return article;
   }
 

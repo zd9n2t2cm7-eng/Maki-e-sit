@@ -1,50 +1,592 @@
 [
   {
-    "id": "placeholder-1",
-    "images": [],
+    "id": "tsubaki-so",
+    "images": [
+      {
+        "src": "images/tsubaki-so-01.jpg",
+        "webp": "images/tsubaki-so-01.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/tsubaki-so-01-800w.jpg 800w, images/tsubaki-so-01-1600w.jpg 1600w, images/tsubaki-so-01.jpg 2000w",
+          "webp": "images/tsubaki-so-01-800w.webp 800w, images/tsubaki-so-01-1600w.webp 1600w, images/tsubaki-so-01.webp 2000w"
+        }
+      },
+      {
+        "src": "images/tsubaki-so-02.jpg",
+        "webp": "images/tsubaki-so-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/tsubaki-so-02-800w.jpg 800w, images/tsubaki-so-02.jpg 1500w",
+          "webp": "images/tsubaki-so-02-800w.webp 800w, images/tsubaki-so-02.webp 1500w"
+        }
+      },
+      {
+        "src": "images/tsubaki-so-03.jpg",
+        "webp": "images/tsubaki-so-03.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/tsubaki-so-03-800w.jpg 800w, images/tsubaki-so-03.jpg 1500w",
+          "webp": "images/tsubaki-so-03-800w.webp 800w, images/tsubaki-so-03.webp 1500w"
+        }
+      },
+      {
+        "src": "images/tsubaki-so-04.jpg",
+        "webp": "images/tsubaki-so-04.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/tsubaki-so-04-800w.jpg 800w, images/tsubaki-so-04-1600w.jpg 1600w, images/tsubaki-so-04.jpg 2000w",
+          "webp": "images/tsubaki-so-04-800w.webp 800w, images/tsubaki-so-04-1600w.webp 1600w, images/tsubaki-so-04.webp 2000w"
+        }
+      }
+    ],
     "title": {
-      "ja": "作品 1（未記入）",
-      "en": "Work 1 (not yet written)",
-      "zh-Hant": "作品 1（尚未填寫）"
+      "ja": "椿想",
+      "en": "椿想",
+      "zh-Hant": "椿想"
     },
     "size": {
-      "ja": "（未記入）",
-      "en": "(not yet written)",
-      "zh-Hant": "（尚未填寫）"
+      "ja": "180 × 110 × 100 mm",
+      "en": "180 × 110 × 100 mm",
+      "zh-Hant": "180 × 110 × 100 mm"
     },
     "technique": {
-      "ja": "（未記入）",
-      "en": "(not yet written)",
-      "zh-Hant": "（尚未填寫）"
+      "ja": "研ぎ出し蒔絵、平蒔絵、高蒔絵",
+      "en": "研ぎ出し蒔絵、平蒔絵、高蒔絵",
+      "zh-Hant": "研ぎ出し蒔絵、平蒔絵、高蒔絵"
     },
     "description": {
-      "ja": "説明（未記入）",
-      "en": "Description (not yet written)",
-      "zh-Hant": "說明（尚未填寫）"
+      "ja": "もし椿は考える事が出来れば，「私の顔はどんな感じですか」，をイメージして作りました",
+      "en": "もし椿は考える事が出来れば，「私の顔はどんな感じですか」，をイメージして作りました",
+      "zh-Hant": "もし椿は考える事が出来れば，「私の顔はどんな感じですか」，をイメージして作りました"
     }
   },
   {
-    "id": "placeholder-2",
-    "images": [],
+    "id": "kusa-no-mure",
+    "images": [
+      {
+        "src": "images/kusa-no-mure-01.jpg",
+        "webp": "images/kusa-no-mure-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/kusa-no-mure-01-800w.jpg 800w, images/kusa-no-mure-01.jpg 1500w",
+          "webp": "images/kusa-no-mure-01-800w.webp 800w, images/kusa-no-mure-01.webp 1500w"
+        }
+      },
+      {
+        "src": "images/kusa-no-mure-02.jpg",
+        "webp": "images/kusa-no-mure-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/kusa-no-mure-02-800w.jpg 800w, images/kusa-no-mure-02.jpg 1500w",
+          "webp": "images/kusa-no-mure-02-800w.webp 800w, images/kusa-no-mure-02.webp 1500w"
+        }
+      }
+    ],
     "title": {
-      "ja": "作品 2（未記入）",
-      "en": "Work 2 (not yet written)",
-      "zh-Hant": "作品 2（尚未填寫）"
+      "ja": "草の群れ",
+      "en": "草の群れ",
+      "zh-Hant": "草の群れ"
     },
     "size": {
-      "ja": "（未記入）",
-      "en": "(not yet written)",
-      "zh-Hant": "（尚未填寫）"
+      "ja": "260 × 260 × 350 mm",
+      "en": "260 × 260 × 350 mm",
+      "zh-Hant": "260 × 260 × 350 mm"
     },
     "technique": {
-      "ja": "（未記入）",
-      "en": "(not yet written)",
-      "zh-Hant": "（尚未填寫）"
+      "ja": "乾漆、手捻り",
+      "en": "乾漆、手捻り",
+      "zh-Hant": "乾漆、手捻り"
     },
     "description": {
-      "ja": "説明（未記入）",
-      "en": "Description (not yet written)",
-      "zh-Hant": "說明（尚未填寫）"
+      "ja": "雑草群れが風と舞うと，集合生命体に見え、命の舞いをイメージしたモノ",
+      "en": "雑草群れが風と舞うと，集合生命体に見え、命の舞いをイメージしたモノ",
+      "zh-Hant": "雑草群れが風と舞うと，集合生命体に見え、命の舞いをイメージしたモノ"
+    }
+  },
+  {
+    "id": "kinshu",
+    "images": [
+      {
+        "src": "images/kinshu-01.jpg",
+        "webp": "images/kinshu-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/kinshu-01-800w.jpg 800w, images/kinshu-01.jpg 1500w",
+          "webp": "images/kinshu-01-800w.webp 800w, images/kinshu-01.webp 1500w"
+        }
+      },
+      {
+        "src": "images/kinshu-02.jpg",
+        "webp": "images/kinshu-02.webp",
+        "width": 968,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/kinshu-02-800w.jpg 800w, images/kinshu-02.jpg 968w",
+          "webp": "images/kinshu-02-800w.webp 800w, images/kinshu-02.webp 968w"
+        }
+      },
+      {
+        "src": "images/kinshu-03.jpg",
+        "webp": "images/kinshu-03.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/kinshu-03-800w.jpg 800w, images/kinshu-03-1600w.jpg 1600w, images/kinshu-03.jpg 2000w",
+          "webp": "images/kinshu-03-800w.webp 800w, images/kinshu-03-1600w.webp 1600w, images/kinshu-03.webp 2000w"
+        }
+      },
+      {
+        "src": "images/kinshu-04.jpg",
+        "webp": "images/kinshu-04.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/kinshu-04-800w.jpg 800w, images/kinshu-04.jpg 1500w",
+          "webp": "images/kinshu-04-800w.webp 800w, images/kinshu-04.webp 1500w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "金繡",
+      "en": "金繡",
+      "zh-Hant": "金繡"
+    },
+    "size": {
+      "ja": "210 × 210 × 26 mm",
+      "en": "210 × 210 × 26 mm",
+      "zh-Hant": "210 × 210 × 26 mm"
+    },
+    "technique": {
+      "ja": "厚貝象嵌、研ぎ出し蒔絵",
+      "en": "厚貝象嵌、研ぎ出し蒔絵",
+      "zh-Hant": "厚貝象嵌、研ぎ出し蒔絵"
+    },
+    "description": {
+      "ja": "銀杏が木漏れ日に色んな角度から反射する色，秋日和のワンシーンですね",
+      "en": "銀杏が木漏れ日に色んな角度から反射する色，秋日和のワンシーンですね",
+      "zh-Hant": "銀杏が木漏れ日に色んな角度から反射する色，秋日和のワンシーンですね"
+    }
+  },
+  {
+    "id": "tsubaki-sennen",
+    "images": [
+      {
+        "src": "images/tsubaki-sennen-01.jpg",
+        "webp": "images/tsubaki-sennen-01.webp",
+        "width": 1477,
+        "height": 1108,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-01-800w.jpg 800w, images/tsubaki-sennen-01.jpg 1477w",
+          "webp": "images/tsubaki-sennen-01-800w.webp 800w, images/tsubaki-sennen-01.webp 1477w"
+        }
+      },
+      {
+        "src": "images/tsubaki-sennen-02.jpg",
+        "webp": "images/tsubaki-sennen-02.webp",
+        "width": 1428,
+        "height": 778,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-02-800w.jpg 800w, images/tsubaki-sennen-02.jpg 1428w",
+          "webp": "images/tsubaki-sennen-02-800w.webp 800w, images/tsubaki-sennen-02.webp 1428w"
+        }
+      },
+      {
+        "src": "images/tsubaki-sennen-03.jpg",
+        "webp": "images/tsubaki-sennen-03.webp",
+        "width": 1600,
+        "height": 1200,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-03-800w.jpg 800w, images/tsubaki-sennen-03.jpg 1600w",
+          "webp": "images/tsubaki-sennen-03-800w.webp 800w, images/tsubaki-sennen-03.webp 1600w"
+        }
+      },
+      {
+        "src": "images/tsubaki-sennen-04.jpg",
+        "webp": "images/tsubaki-sennen-04.webp",
+        "width": 1168,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-04-800w.jpg 800w, images/tsubaki-sennen-04.jpg 1168w",
+          "webp": "images/tsubaki-sennen-04-800w.webp 800w, images/tsubaki-sennen-04.webp 1168w"
+        }
+      },
+      {
+        "src": "images/tsubaki-sennen-05.jpg",
+        "webp": "images/tsubaki-sennen-05.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-05-800w.jpg 800w, images/tsubaki-sennen-05-1600w.jpg 1600w, images/tsubaki-sennen-05.jpg 2000w",
+          "webp": "images/tsubaki-sennen-05-800w.webp 800w, images/tsubaki-sennen-05-1600w.webp 1600w, images/tsubaki-sennen-05.webp 2000w"
+        }
+      },
+      {
+        "src": "images/tsubaki-sennen-06.jpg",
+        "webp": "images/tsubaki-sennen-06.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/tsubaki-sennen-06-800w.jpg 800w, images/tsubaki-sennen-06.jpg 1500w",
+          "webp": "images/tsubaki-sennen-06-800w.webp 800w, images/tsubaki-sennen-06.webp 1500w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "椿千年",
+      "en": "椿千年",
+      "zh-Hant": "椿千年"
+    },
+    "size": {
+      "ja": "310 × 200 × 210 mm",
+      "en": "310 × 200 × 210 mm",
+      "zh-Hant": "310 × 200 × 210 mm"
+    },
+    "technique": {
+      "ja": "研ぎ出し蒔絵",
+      "en": "研ぎ出し蒔絵",
+      "zh-Hant": "研ぎ出し蒔絵"
+    },
+    "description": {
+      "ja": "椿に記憶が有れば，千年後に若い自分の記憶はどんなモノなのか",
+      "en": "椿に記憶が有れば，千年後に若い自分の記憶はどんなモノなのか",
+      "zh-Hant": "椿に記憶が有れば，千年後に若い自分の記憶はどんなモノなのか"
+    }
+  },
+  {
+    "id": "uzu",
+    "images": [
+      {
+        "src": "images/uzu-01.jpg",
+        "webp": "images/uzu-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/uzu-01-800w.jpg 800w, images/uzu-01.jpg 1500w",
+          "webp": "images/uzu-01-800w.webp 800w, images/uzu-01.webp 1500w"
+        }
+      },
+      {
+        "src": "images/uzu-02.jpg",
+        "webp": "images/uzu-02.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/uzu-02-800w.jpg 800w, images/uzu-02-1600w.jpg 1600w, images/uzu-02.jpg 2000w",
+          "webp": "images/uzu-02-800w.webp 800w, images/uzu-02-1600w.webp 1600w, images/uzu-02.webp 2000w"
+        }
+      },
+      {
+        "src": "images/uzu-03.jpg",
+        "webp": "images/uzu-03.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/uzu-03-800w.jpg 800w, images/uzu-03-1600w.jpg 1600w, images/uzu-03.jpg 2000w",
+          "webp": "images/uzu-03-800w.webp 800w, images/uzu-03-1600w.webp 1600w, images/uzu-03.webp 2000w"
+        }
+      },
+      {
+        "src": "images/uzu-04.jpg",
+        "webp": "images/uzu-04.webp",
+        "width": 1612,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/uzu-04-800w.jpg 800w, images/uzu-04-1600w.jpg 1600w, images/uzu-04.jpg 1612w",
+          "webp": "images/uzu-04-800w.webp 800w, images/uzu-04-1600w.webp 1600w, images/uzu-04.webp 1612w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "蝸",
+      "en": "蝸",
+      "zh-Hant": "蝸"
+    },
+    "size": {
+      "ja": "61 × 61 × 80 mm",
+      "en": "61 × 61 × 80 mm",
+      "zh-Hant": "61 × 61 × 80 mm"
+    },
+    "technique": {
+      "ja": "研ぎ出し蒔絵",
+      "en": "研ぎ出し蒔絵",
+      "zh-Hant": "研ぎ出し蒔絵"
+    },
+    "description": {
+      "ja": "生命に赤、生命の選択肢に唐草、生命の結果にオリーブ。その三要素で作られた一品です",
+      "en": "生命に赤、生命の選択肢に唐草、生命の結果にオリーブ。その三要素で作られた一品です",
+      "zh-Hant": "生命に赤、生命の選択肢に唐草、生命の結果にオリーブ。その三要素で作られた一品です"
+    }
+  },
+  {
+    "id": "shuei",
+    "images": [
+      {
+        "src": "images/shuei-01.jpg",
+        "webp": "images/shuei-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/shuei-01-800w.jpg 800w, images/shuei-01.jpg 1500w",
+          "webp": "images/shuei-01-800w.webp 800w, images/shuei-01.webp 1500w"
+        }
+      },
+      {
+        "src": "images/shuei-02.jpg",
+        "webp": "images/shuei-02.webp",
+        "width": 2000,
+        "height": 1500,
+        "srcset": {
+          "jpg": "images/shuei-02-800w.jpg 800w, images/shuei-02-1600w.jpg 1600w, images/shuei-02.jpg 2000w",
+          "webp": "images/shuei-02-800w.webp 800w, images/shuei-02-1600w.webp 1600w, images/shuei-02.webp 2000w"
+        }
+      },
+      {
+        "src": "images/shuei-03.jpg",
+        "webp": "images/shuei-03.webp",
+        "width": 2000,
+        "height": 1481,
+        "srcset": {
+          "jpg": "images/shuei-03-800w.jpg 800w, images/shuei-03-1600w.jpg 1600w, images/shuei-03.jpg 2000w",
+          "webp": "images/shuei-03-800w.webp 800w, images/shuei-03-1600w.webp 1600w, images/shuei-03.webp 2000w"
+        }
+      },
+      {
+        "src": "images/shuei-04.jpg",
+        "webp": "images/shuei-04.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/shuei-04-800w.jpg 800w, images/shuei-04.jpg 1500w",
+          "webp": "images/shuei-04-800w.webp 800w, images/shuei-04.webp 1500w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "秋映",
+      "en": "秋映",
+      "zh-Hant": "秋映"
+    },
+    "size": {
+      "ja": "60 × 60 × 80 mm",
+      "en": "60 × 60 × 80 mm",
+      "zh-Hant": "60 × 60 × 80 mm"
+    },
+    "technique": {
+      "ja": "研ぎ出し蒔絵、平蒔絵",
+      "en": "研ぎ出し蒔絵、平蒔絵",
+      "zh-Hant": "研ぎ出し蒔絵、平蒔絵"
+    },
+    "description": {
+      "ja": "粛々とする秋にも生が有る隅っこを",
+      "en": "粛々とする秋にも生が有る隅っこを",
+      "zh-Hant": "粛々とする秋にも生が有る隅っこを"
+    }
+  },
+  {
+    "id": "kusa-no-fune",
+    "images": [
+      {
+        "src": "images/kusa-no-fune-01.jpg",
+        "webp": "images/kusa-no-fune-01.webp",
+        "width": 1440,
+        "height": 1086,
+        "srcset": {
+          "jpg": "images/kusa-no-fune-01-800w.jpg 800w, images/kusa-no-fune-01.jpg 1440w",
+          "webp": "images/kusa-no-fune-01-800w.webp 800w, images/kusa-no-fune-01.webp 1440w"
+        }
+      },
+      {
+        "src": "images/kusa-no-fune-02.jpg",
+        "webp": "images/kusa-no-fune-02.webp",
+        "width": 1440,
+        "height": 1080,
+        "srcset": {
+          "jpg": "images/kusa-no-fune-02-800w.jpg 800w, images/kusa-no-fune-02.jpg 1440w",
+          "webp": "images/kusa-no-fune-02-800w.webp 800w, images/kusa-no-fune-02.webp 1440w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "草の舟",
+      "en": "草の舟",
+      "zh-Hant": "草の舟"
+    },
+    "size": {
+      "ja": "350 × 300 × 200 mm",
+      "en": "350 × 300 × 200 mm",
+      "zh-Hant": "350 × 300 × 200 mm"
+    },
+    "technique": {
+      "ja": "乾漆",
+      "en": "乾漆",
+      "zh-Hant": "乾漆"
+    },
+    "description": {
+      "ja": "草群れを乗せ，遠くへ",
+      "en": "草群れを乗せ，遠くへ",
+      "zh-Hant": "草群れを乗せ，遠くへ"
+    }
+  },
+  {
+    "id": "nagori",
+    "images": [
+      {
+        "src": "images/nagori-01.jpg",
+        "webp": "images/nagori-01.webp",
+        "width": 1792,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/nagori-01-800w.jpg 800w, images/nagori-01-1600w.jpg 1600w, images/nagori-01.jpg 1792w",
+          "webp": "images/nagori-01-800w.webp 800w, images/nagori-01-1600w.webp 1600w, images/nagori-01.webp 1792w"
+        }
+      },
+      {
+        "src": "images/nagori-02.jpg",
+        "webp": "images/nagori-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/nagori-02-800w.jpg 800w, images/nagori-02.jpg 1500w",
+          "webp": "images/nagori-02-800w.webp 800w, images/nagori-02.webp 1500w"
+        }
+      },
+      {
+        "src": "images/nagori-03.jpg",
+        "webp": "images/nagori-03.webp",
+        "width": 1809,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/nagori-03-800w.jpg 800w, images/nagori-03-1600w.jpg 1600w, images/nagori-03.jpg 1809w",
+          "webp": "images/nagori-03-800w.webp 800w, images/nagori-03-1600w.webp 1600w, images/nagori-03.webp 1809w"
+        }
+      },
+      {
+        "src": "images/nagori-04.jpg",
+        "webp": "images/nagori-04.webp",
+        "width": 2000,
+        "height": 1283,
+        "srcset": {
+          "jpg": "images/nagori-04-800w.jpg 800w, images/nagori-04-1600w.jpg 1600w, images/nagori-04.jpg 2000w",
+          "webp": "images/nagori-04-800w.webp 800w, images/nagori-04-1600w.webp 1600w, images/nagori-04.webp 2000w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "名残",
+      "en": "名残",
+      "zh-Hant": "名残"
+    },
+    "size": {
+      "ja": "160 × 160 × 60 mm",
+      "en": "160 × 160 × 60 mm",
+      "zh-Hant": "160 × 160 × 60 mm"
+    },
+    "technique": {
+      "ja": "厚貝象嵌、平蒔絵",
+      "en": "厚貝象嵌、平蒔絵",
+      "zh-Hant": "厚貝象嵌、平蒔絵"
+    },
+    "description": {
+      "ja": "美しいものが惜しみ無く最後まで美しく有れこそ、名残で候",
+      "en": "美しいものが惜しみ無く最後まで美しく有れこそ、名残で候",
+      "zh-Hant": "美しいものが惜しみ無く最後まで美しく有れこそ、名残で候"
+    }
+  },
+  {
+    "id": "hagi",
+    "images": [
+      {
+        "src": "images/hagi-01.jpg",
+        "webp": "images/hagi-01.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/hagi-01-800w.jpg 800w, images/hagi-01.jpg 1500w",
+          "webp": "images/hagi-01-800w.webp 800w, images/hagi-01.webp 1500w"
+        }
+      },
+      {
+        "src": "images/hagi-02.jpg",
+        "webp": "images/hagi-02.webp",
+        "width": 1500,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/hagi-02-800w.jpg 800w, images/hagi-02.jpg 1500w",
+          "webp": "images/hagi-02-800w.webp 800w, images/hagi-02.webp 1500w"
+        }
+      },
+      {
+        "src": "images/hagi-03.jpg",
+        "webp": "images/hagi-03.webp",
+        "width": 1427,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/hagi-03-800w.jpg 800w, images/hagi-03.jpg 1427w",
+          "webp": "images/hagi-03-800w.webp 800w, images/hagi-03.webp 1427w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "萩",
+      "en": "萩",
+      "zh-Hant": "萩"
+    },
+    "size": {
+      "ja": "55 × 55 × 70 mm",
+      "en": "55 × 55 × 70 mm",
+      "zh-Hant": "55 × 55 × 70 mm"
+    },
+    "technique": {
+      "ja": "研ぎ出し蒔絵",
+      "en": "研ぎ出し蒔絵",
+      "zh-Hant": "研ぎ出し蒔絵"
+    },
+    "description": {
+      "ja": "萩を可愛らしく纏う姿",
+      "en": "萩を可愛らしく纏う姿",
+      "zh-Hant": "萩を可愛らしく纏う姿"
+    }
+  },
+  {
+    "id": "gen",
+    "images": [
+      {
+        "src": "images/gen-01.jpg",
+        "webp": "images/gen-01.webp",
+        "width": 2000,
+        "height": 1994,
+        "srcset": {
+          "jpg": "images/gen-01-800w.jpg 800w, images/gen-01-1600w.jpg 1600w, images/gen-01.jpg 2000w",
+          "webp": "images/gen-01-800w.webp 800w, images/gen-01-1600w.webp 1600w, images/gen-01.webp 2000w"
+        }
+      },
+      {
+        "src": "images/gen-02.jpg",
+        "webp": "images/gen-02.webp",
+        "width": 2000,
+        "height": 2000,
+        "srcset": {
+          "jpg": "images/gen-02-800w.jpg 800w, images/gen-02-1600w.jpg 1600w, images/gen-02.jpg 2000w",
+          "webp": "images/gen-02-800w.webp 800w, images/gen-02-1600w.webp 1600w, images/gen-02.webp 2000w"
+        }
+      }
+    ],
+    "title": {
+      "ja": "眩",
+      "en": "眩",
+      "zh-Hant": "眩"
+    },
+    "size": {
+      "ja": "110 × 110 × 15 mm",
+      "en": "110 × 110 × 15 mm",
+      "zh-Hant": "110 × 110 × 15 mm"
     }
   }
 ]
