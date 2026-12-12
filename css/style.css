@@ -168,14 +168,105 @@ main {
   margin-top: 6.5rem;
 }
 
-.work-figures picture {
+.work-figures > picture,
+.work-figures .frame,
+.film picture {
   display: block;
   background: var(--frame);
 }
 
-.work-figures picture + picture,
+.work-figures > picture + picture,
 .work-figures .frame + .frame {
   margin-top: 0.75rem;
+}
+
+.film {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  transition: height 0.2s ease;
+}
+
+.film::-webkit-scrollbar {
+  display: none;
+}
+
+.film > picture {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.film img {
+  width: 100%;
+}
+
+.film-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+}
+
+.film-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.film-controls button:hover {
+  background: transparent;
+}
+
+.film-controls button:disabled {
+  color: #c8c4bc;
+  cursor: default;
+}
+
+.film-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.film-dot::after {
+  content: "";
+  display: block;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #c8c4bc;
+}
+
+.film-dot[aria-current="true"]::after {
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film {
+    scroll-behavior: auto;
+    transition: none;
+  }
 }
 
 .frame {
@@ -282,7 +373,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-button {
+form button {
   width: 100%;
   min-height: 2.85rem;
   margin-top: 2rem;
@@ -295,7 +386,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+form button:hover {
   background: #111;
 }
 
@@ -346,7 +437,7 @@ button:hover {
     margin-top: 4.5rem;
   }
 
-  button {
+  form button {
     width: auto;
     min-width: 10rem;
   }

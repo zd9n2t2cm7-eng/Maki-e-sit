@@ -35,6 +35,9 @@ var FORM_ENDPOINT = "https://formsubmit.co/hakushew@gmail.com";
     var emptyLabel = worksRoot.getAttribute("data-empty-label") || "";
     var sizeLabel = worksRoot.getAttribute("data-size-label") || "";
     var techniqueLabel = worksRoot.getAttribute("data-technique-label") || "";
+    var prevLabel = worksRoot.getAttribute("data-prev-label") || "前の写真";
+    var nextLabel = worksRoot.getAttribute("data-next-label") || "次の写真";
+    var photoLabel = worksRoot.getAttribute("data-photo-label") || "写真 {n}";
 
     fetch(abs("data/works.json"), { cache: "no-cache" })
       .then(function (res) {
@@ -78,10 +81,10 @@ var FORM_ENDPOINT = "https://formsubmit.co/hakushew@gmail.com";
       frame.className = "frame";
       frame.textContent = emptyLabel;
       figures.appendChild(frame);
+    } else if (images.length === 1) {
+      figures.appendChild(renderPicture(images[0], work, isFirst));
     } else {
-      images.forEach(function (img, imageIndex) {
-        figures.appendChild(renderPicture(img, work, isFirst && imageIndex === 0));
-      });
+      figures.appendChild(renderFilm(images, work, isFirst));
     }
     article.appendChild(figures);
 
@@ -112,6 +115,119 @@ var FORM_ENDPOINT = "https://formsubmit.co/hakushew@gmail.com";
     line.appendChild(name);
     line.appendChild(document.createTextNode(value));
     return line;
+  }
+
+  function renderFilm(images, work, isFirst) {
+    var strip = document.createElement("div");
+    strip.className = "film";
+    strip.tabIndex = 0;
+    strip.setAttribute("aria-label", pick(work.title));
+
+    var slides = images.map(function (img, imageIndex) {
+      var picture = renderPicture(img, work, isFirst && imageIndex === 0);
+      strip.appendChild(picture);
+      return picture;
+    });
+
+    var controls = document.createElement("div");
+    controls.className = "film-controls";
+    var prev = arrowButton(prevLabel);
+    var next = arrowButton(nextLabel);
+    prev.textContent = "‹";
+    next.textContent = "›";
+    var dots = document.createElement("div");
+    dots.className = "film-dots";
+    var dotButtons = slides.map(function (_, imageIndex) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "film-dot";
+      dot.setAttribute("aria-label", photoLabel.replace("{n}", String(imageIndex + 1)));
+      dot.addEventListener("click", function () {
+        go(imageIndex);
+      });
+      dots.appendChild(dot);
+      return dot;
+    });
+    prev.addEventListener("click", function () {
+      go(current() - 1);
+    });
+    next.addEventListener("click", function () {
+      go(current() + 1);
+    });
+    controls.appendChild(prev);
+    controls.appendChild(dots);
+    controls.appendChild(next);
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function current() {
+      var left = strip.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      slides.forEach(function (slide, imageIndex) {
+        var dist = Math.abs(slide.offsetLeft - left);
+        if (dist < bestDist) {
+          best = imageIndex;
+          bestDist = dist;
+        }
+      });
+      return best;
+    }
+
+    function go(index) {
+      var nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      strip.scrollTo({
+        left: slides[nextIndex].offsetLeft,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+    }
+
+    function sync() {
+      var index = current();
+      var height = slides[index].offsetHeight;
+      if (height) strip.style.height = height + "px";
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      dotButtons.forEach(function (dot, imageIndex) {
+        if (imageIndex === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+
+    strip.addEventListener("scroll", function () {
+      if (strip._frame) return;
+      strip._frame = requestAnimationFrame(function () {
+        strip._frame = 0;
+        sync();
+      });
+    }, { passive: true });
+    strip.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(current() + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(current() - 1);
+      }
+    });
+    window.addEventListener("resize", sync);
+    slides.forEach(function (slide) {
+      var image = slide.querySelector("img");
+      if (image) image.addEventListener("load", sync);
+    });
+    requestAnimationFrame(sync);
+
+    var wrap = document.createElement("div");
+    wrap.appendChild(strip);
+    wrap.appendChild(controls);
+    return wrap;
+  }
+
+  function arrowButton(label) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    return button;
   }
 
   function renderPicture(img, work, eager) {
