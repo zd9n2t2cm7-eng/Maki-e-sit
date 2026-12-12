@@ -1,6 +1,6 @@
 /* 委託表單的收件網址。換成 FormSubmit 隨機別名時，只改下一行。
  * ご依頼フォームの送信先。ランダム別名に変えるときは次の1行だけ。 */
-var FORM_ENDPOINT = "https://formsubmit.co/hakushew@gmail.com";
+var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
 
 (function () {
   "use strict";
