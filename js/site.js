@@ -190,18 +190,73 @@ var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
       if (height) strip.style.height = height + "px";
     }
 
+    var touching = false;
+
     function settled() {
       syncIndicators();
       syncHeight();
+      if (drag || touching || !(strip.clientWidth > 0)) return;
+      var boundary = current() * strip.clientWidth;
+      if (Math.abs(strip.scrollLeft - boundary) > 1) {
+        strip.scrollTo({
+          left: boundary,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      }
     }
 
     var settleTimer = 0;
-    strip.addEventListener("scroll", function () {
-      syncIndicators();
+    function scheduleSettle() {
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settled, 150);
+    }
+    strip.addEventListener("scroll", function () {
+      syncIndicators();
+      scheduleSettle();
     }, { passive: true });
     strip.addEventListener("scrollend", settled);
+    strip.addEventListener("touchstart", function () {
+      touching = true;
+    }, { passive: true });
+    function endTouch() {
+      touching = false;
+      scheduleSettle();
+    }
+    strip.addEventListener("touchend", endTouch, { passive: true });
+    strip.addEventListener("touchcancel", endTouch, { passive: true });
+
+    var wheelAcc = 0;
+    var wheelLocked = false;
+    var wheelTimer = 0;
+    strip.addEventListener("wheel", function (event) {
+      var dx = event.deltaX;
+      var dy = event.deltaY;
+      if (event.deltaMode === 1) {
+        dx *= 16;
+        dy *= 16;
+      } else if (event.deltaMode === 2) {
+        dx *= strip.clientWidth || window.innerWidth;
+        dy *= window.innerHeight;
+      }
+      var horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!horizontal && event.shiftKey && dy !== 0) {
+        horizontal = true;
+        dx = dy;
+      }
+      if (!horizontal) return;
+      event.preventDefault();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () {
+        wheelLocked = false;
+        wheelAcc = 0;
+      }, 250);
+      if (wheelLocked) return;
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) < 30) return;
+      wheelLocked = true;
+      go(current() + (wheelAcc > 0 ? 1 : -1));
+      wheelAcc = 0;
+    }, { passive: false });
     strip.addEventListener("keydown", function (event) {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -216,7 +271,7 @@ var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
       var image = slide.querySelector("img");
       if (!image) return;
       image.draggable = false;
-      image.addEventListener("load", syncHeight);
+      image.addEventListener("load", scheduleSettle);
     });
 
     var drag = null;
