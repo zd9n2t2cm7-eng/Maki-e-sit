@@ -161,31 +161,22 @@ var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function current() {
-      var left = strip.scrollLeft;
-      var best = 0;
-      var bestDist = Infinity;
-      slides.forEach(function (slide, imageIndex) {
-        var dist = Math.abs(slide.offsetLeft - left);
-        if (dist < bestDist) {
-          best = imageIndex;
-          bestDist = dist;
-        }
-      });
-      return best;
+      if (!(strip.clientWidth > 0)) return 0;
+      var index = Math.round(strip.scrollLeft / strip.clientWidth);
+      return Math.max(0, Math.min(slides.length - 1, index));
     }
 
     function go(index) {
       var nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      if (!(strip.clientWidth > 0)) return;
       strip.scrollTo({
-        left: slides[nextIndex].offsetLeft,
+        left: nextIndex * strip.clientWidth,
         behavior: reduceMotion ? "auto" : "smooth"
       });
     }
 
-    function sync() {
+    function syncIndicators() {
       var index = current();
-      var height = slides[index].offsetHeight;
-      if (height) strip.style.height = height + "px";
       prev.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       dotButtons.forEach(function (dot, imageIndex) {
@@ -194,13 +185,78 @@ var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
       });
     }
 
+    function syncHeight() {
+      var height = slides[current()].offsetHeight;
+      if (height) strip.style.height = height + "px";
+    }
+
+    var touching = false;
+
+    function settled() {
+      syncIndicators();
+      syncHeight();
+      if (drag || touching || !(strip.clientWidth > 0)) return;
+      var boundary = current() * strip.clientWidth;
+      if (Math.abs(strip.scrollLeft - boundary) > 1) {
+        strip.scrollTo({
+          left: boundary,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      }
+    }
+
+    var settleTimer = 0;
+    function scheduleSettle() {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settled, 150);
+    }
     strip.addEventListener("scroll", function () {
-      if (strip._frame) return;
-      strip._frame = requestAnimationFrame(function () {
-        strip._frame = 0;
-        sync();
-      });
+      syncIndicators();
+      scheduleSettle();
     }, { passive: true });
+    strip.addEventListener("scrollend", settled);
+    strip.addEventListener("touchstart", function () {
+      touching = true;
+    }, { passive: true });
+    function endTouch() {
+      touching = false;
+      scheduleSettle();
+    }
+    strip.addEventListener("touchend", endTouch, { passive: true });
+    strip.addEventListener("touchcancel", endTouch, { passive: true });
+
+    var wheelAcc = 0;
+    var wheelLocked = false;
+    var wheelTimer = 0;
+    strip.addEventListener("wheel", function (event) {
+      var dx = event.deltaX;
+      var dy = event.deltaY;
+      if (event.deltaMode === 1) {
+        dx *= 16;
+        dy *= 16;
+      } else if (event.deltaMode === 2) {
+        dx *= strip.clientWidth || window.innerWidth;
+        dy *= window.innerHeight;
+      }
+      var horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!horizontal && event.shiftKey && dy !== 0) {
+        horizontal = true;
+        dx = dy;
+      }
+      if (!horizontal) return;
+      event.preventDefault();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () {
+        wheelLocked = false;
+        wheelAcc = 0;
+      }, 250);
+      if (wheelLocked) return;
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) < 30) return;
+      wheelLocked = true;
+      go(current() + (wheelAcc > 0 ? 1 : -1));
+      wheelAcc = 0;
+    }, { passive: false });
     strip.addEventListener("keydown", function (event) {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -210,12 +266,46 @@ var FORM_ENDPOINT = "https://formsubmit.co/663db47f150824a9965f0eea989ba9ca";
         go(current() - 1);
       }
     });
-    window.addEventListener("resize", sync);
+    window.addEventListener("resize", settled);
     slides.forEach(function (slide) {
       var image = slide.querySelector("img");
-      if (image) image.addEventListener("load", sync);
+      if (!image) return;
+      image.draggable = false;
+      image.addEventListener("load", scheduleSettle);
     });
-    requestAnimationFrame(sync);
+
+    var drag = null;
+    strip.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        left: strip.scrollLeft,
+        index: current()
+      };
+      strip.style.scrollSnapType = "none";
+      try {
+        strip.setPointerCapture(event.pointerId);
+      } catch (err) {
+        /* Capture is optional; the drag still tracks while the pointer stays on the strip. */
+      }
+    });
+    strip.addEventListener("pointermove", function (event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      strip.scrollLeft = drag.left - (event.clientX - drag.x);
+    });
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      var dx = event.clientX - drag.x;
+      var startIndex = drag.index;
+      drag = null;
+      strip.style.scrollSnapType = "";
+      if (Math.abs(dx) >= 40) go(startIndex + (dx < 0 ? 1 : -1));
+      else go(startIndex);
+    }
+    strip.addEventListener("pointerup", endDrag);
+    strip.addEventListener("pointercancel", endDrag);
+    requestAnimationFrame(settled);
 
     var wrap = document.createElement("div");
     wrap.appendChild(strip);

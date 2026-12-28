@@ -181,14 +181,16 @@ main {
 }
 
 .film {
+  position: relative;
   display: flex;
   align-items: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+  touch-action: pan-y pan-x;
+  user-select: none;
   transition: height 0.2s ease;
 }
 
@@ -264,7 +266,6 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .film {
-    scroll-behavior: auto;
     transition: none;
   }
 }
